@@ -43,8 +43,6 @@ differ by more than a factor of two, so *where* you grind is a real decision.
 
 Community guides describe both effects qualitatively. This project quantifies them.
 
-\---
-
 ## Findings
 
 ### How back-loaded is each area?
@@ -107,7 +105,15 @@ Note that the two effects compound. Because the final quarter of kills carries \
 of the walking, moving to the CORE is worth most precisely where the grind is
 already worst.
 
-\---
+### What does one kill cost?
+
+The steps needed to find one monster, by kills already defeated (cost_curve.png)
+
+In one Ruins room, the first encounter averages 230 steps to trigger and the
+twentieth averages 1,840 — eight times the walking, in the same room, against
+the same monsters. The only thing that changed is how many monsters were left.
+The flat tail is the game's own ceiling: `scr_steps` caps the population factor
+at 8, so past the eighteenth kill the penalty stops growing.
 
 ## Data
 
@@ -165,8 +171,6 @@ corrupt every 'SUM' and 'AVG' over the column.
 flag index 205, which is verifiable in the source rather than taken on faith. The 40
 required kills are recorded once, on Hotland, so route totals don't double-count.
 
-\---
-
 ## Progress
 
 |||
@@ -180,7 +184,7 @@ required kills are recorded once, on Hotland, so route totals don't double-count
 |**Q5** — when fleeing an encounter beats fighting it|pending|
 |Visualization of the cost curve|pending|
 
-\---
+
 
 ## Repository layout
 
@@ -205,8 +209,6 @@ base or its LV-gated step values.
 Each query file ends with the result it produced, so the findings above can be
 checked against the queries without running anything.
 
-\---
-
 ## Limitations
 
 * **Expected values, not simulations.** The model uses the mean of the random step
@@ -220,8 +222,6 @@ damage and can reduce a fight by a turn. That multiplier is not in the dataset.
 counter, but walking to the transition has a cost this data can't measure.
 * **Rooms 3–8 of the Ruins** spawn encounters whose kills are suppressed. That time
 is unrecoverable by any routing decision and is excluded from the model.
-
-\---
 
 ## A note on terminology
 
